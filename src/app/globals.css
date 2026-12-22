@@ -8,19 +8,201 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: "Myriad Pro", var(--font-source-sans), Calibri, Arial, Helvetica, sans-serif;
+  --font-heading: "Myriad Pro Condensed", var(--font-barlow-condensed), "Arial Narrow", Arial, sans-serif;
 }
 
 body {
-  background: var(--background);
+  background: #f7f7f7;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* Phone and tablet storefront */
+@media (width < 64rem) {
+  main > section > .mx-auto { padding-inline: 10px; }
+  main > section:has(.mobile-rail, .featured-grid, .promotions-grid) { padding-block: 10px; }
+  main > section:has(.promo-strip) { padding-top: 6px; }
+  .mobile-rail, .quick-links {
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    min-width: 0;
+    flex-wrap: nowrap;
+  }
+  .mobile-rail > *, .quick-links > * { scroll-snap-align: start; flex-shrink: 0; }
+  .mobile-rail:is(.grid, ul) {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: var(--card-width);
+    grid-template-rows: repeat(var(--rows, 1), auto);
+    gap: 10px;
+    justify-content: start;
+  }
+  .promo-strip { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .promo-strip > div:first-child, .promo-strip > div:first-child > div:first-child > div,
+  .promo-strip > div:first-child > div:first-child > div > div { display: contents; }
+  .promo-strip > div:first-child > div:first-child {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 6px 10px;
+    padding: 10px;
+  }
+  .promo-strip img { width: 80px; }
+  .promo-strip p.font-heading { margin: 0; font-size: 12px; line-height: 1.12; align-self: center; }
+  .promo-strip p + div { grid-column: 1/-1; gap: 10px; }
+  .promo-strip p + div > div { min-height: 49px; }
+  .quick-links { order: -1; display: flex; gap: 5px; }
+  .quick-links a { font-size: 15px; padding: 7px 13px; }
+  .promo-strip > a { min-height: 125px; padding: 10px; background-position: left center; }
+  .promo-strip > a > div { max-width: 72%; }
+  .promo-strip > a p { font-size: 15px; line-height: 17px; }
+  .promo-strip > a::before { display: none; }
+  .campaigns > div:first-child > div { width: 66%; background: none; gap: 5px; }
+  .campaigns h1 { font-size: clamp(19px,6.2vw,28px); }
+  .campaigns p { font-size: 15px; }
+  .campaigns > div:first-child img { width: 125px; }
+  .campaigns > div:first-child { background-position: left center; min-height: 200px; }
+  .campaigns + aside > a { margin-bottom: 0; }
+  .campaigns + aside > a > div { flex: 1; }
+  .campaigns + aside > a > div > div { margin-inline: auto; text-align: center; }
+  .trend-categories { --card-width: min(300px,88%); --rows: 4; padding: 0; }
+  .trend-products ul { --card-width: min(270px,92%); --rows: 3; }
+  .trend-categories li, .trend-products li { border: 1px solid #eee; border-radius: 10px; padding-inline: 10px; }
+  .trend-categories li a { height: 43px; font-size: 14px; }
+  .trend-categories li a > div span { font-size: 14px; }
+  .trend-products li { min-height: 64px; }
+  .trend-products img { width: 52px; height: 52px; }
+  .trend-products li a { font-size: 12px; }
+  .workwear-banner { min-height: 125px; padding: 10px; text-align: center; }
+  .catalog-heading { gap: 7px; margin-bottom: 10px; flex-wrap: nowrap; }
+  .catalog-heading h2, .trend-products h2, aside:has(.trend-categories) h2,
+  section:has(.products-grid) h2 { font-size: clamp(21px,6vw,25px); line-height: 32px; }
+  .catalog-heading > a { order: 1; padding: 0; width: 20px; height: 20px; justify-content: center; }
+  .catalog-heading > a > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .catalog-heading > a > span:last-child { background: transparent; color: white; }
+  .catalog-heading > div.flex-1 { order: 2; }
+  .deals-grid { --card-width: 160px; }
+  .deals-grid > a { height: 285px; }
+  .deals-grid h3 { font-size: 19px; }
+  .deals-grid p { font-size: 15px; }
+  .deal-benefits > div > div:not(:nth-child(3)) { display: none; }
+  .deal-benefits > div > div:nth-child(3) { min-height: 74px; }
+  .deal-benefits > div > div:nth-child(3) > div { font-size: 20px; }
+  .timeline { --card-width: 250px; }
+  .timeline > div { background: white; border-radius: 10px; padding: 22px 8px; }
+  .reviews-grid { --card-width: min(250px,100%); }
+  .reviews-grid article { min-width: 0; }
+  .reviews-grid article > div { flex-wrap: wrap; }
+  .categories-grid > a:nth-child(-n+8),
+  .brands-grid > a:nth-child(-n+6),
+  .events-grid > a:nth-child(-n+5) { grid-row: 1; }
+  .categories-grid > a:nth-child(n+9),
+  .brands-grid > a:nth-child(n+7),
+  .events-grid > a:nth-child(n+6) { grid-row: 2; }
+  .brands-grid > a:nth-child(n+13) { grid-row: 3; }
+  .mobile-rail:is(.categories-grid,.brands-grid,.events-grid) { grid-auto-flow: column dense; }
+  .categories-grid { --card-width: 118px; --rows: 2; }
+  .categories-grid a span, .featured-grid a span.font-heading { white-space: normal; font-size: 14px; }
+  .brands-grid { --card-width: 165px; --rows: 3; }
+  .brands-grid a { height: 60px; }
+  .products-grid { --card-width: min(336px,95%); --rows: 3; }
+  .products-grid article { min-height: 185px; }
+  .events-grid { --card-width: 200px; --rows: 2; }
+  .events-grid a { height: 250px; padding: 10px; }
+  .featured-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .featured-grid > div { min-width: 0; }
+  .featured-grid > div:nth-child(n+6) { grid-column: 2; }
+  .featured-grid > div:nth-child(-n+5) { grid-column: 1; }
+  .featured-grid { grid-auto-flow: dense; }
+  .featured-grid ul { gap: 10px; margin-top: 10px; }
+  .featured-grid li a { min-height: 50px; gap: 3px; padding-inline: 5px; }
+  .featured-grid li a span { white-space: normal; font-size: 13px; line-height: 15px; overflow-wrap: anywhere; }
+  .featured-grid li a > div { gap: 5px; }
+  .benefits-grid { --card-width: 230px; }
+  .promotions-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .promotions-grid > div:last-child { grid-column: 1/-1; }
+  main section:has(.benefits-grid) h2 { text-align: left; }
+}
+@media (width < 40rem) {
+  .promo-strip > a { background-image: url('/images/home/holiday-mobile.avif'); }
+  .campaigns > div:first-child { background-image: url('/images/home/savings-mobile.avif'); }
+  .campaigns > div:last-child > div, .promotions-grid > div:not(:last-child) {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: end;
+    min-height: 300px;
+    aspect-ratio: auto;
+    text-align: center;
+    padding: 10px 6px;
+  }
+  .campaigns > div:last-child > div:first-child { background-image: url('/images/home/makita-mobile.avif'); }
+  .campaigns > div:last-child > div:last-child { background-image: url('/images/home/bosch-mobile.avif'); }
+  .campaigns > div:last-child > div > :first-child { position: absolute; top: 10px; width: min(100px,75%); }
+  .campaigns > div:last-child p { max-width: 100%; margin-block: 8px; font-size: 14px; }
+  .promotions-grid > div:not(:last-child) > div { max-width: 100%; align-items: center; }
+  .promotions-grid > div:not(:last-child) > img { height: 44% !important; object-position: right; }
+  .promotions-grid > div:not(:last-child) h3 { font-size: 18px; }
+  .promotions-grid > div:not(:last-child) a { padding-inline: 10px; }
+  .promotions-grid > div:last-child { justify-content: center; min-height: 175px; text-align: center; }
+  .promotions-grid > div:last-child > div { max-width: 100%; align-items: center; }
+  .promotions-grid > div:last-child > img { filter: brightness(.4); }
+  .workwear-banner > span { display: none; }
+  .workwear-banner > div:nth-child(2) { display: flex; }
+  .workwear-banner > div:nth-child(2) img:not(:nth-child(2)) { display: none; }
+  .workwear-banner > div:nth-child(2) img { width: 96px; height: 96px; }
+}
+@media (40rem <= width < 64rem) {
+  .promo-strip { grid-template-columns: minmax(0,1fr) 160px; }
+  .quick-links { grid-area: 1 / 2 / 3; flex-direction: column; justify-content: space-between; }
+  .quick-links a { min-height: 40px; }
+  .promo-strip > a { min-height: 110px; }
+  .campaigns > div:first-child > div { width: 44%; }
+}
+
+@media (width < 64rem) {
+  footer { background-color: #ececec; }
+  footer > .mx-auto { padding: 15px; }
+  .footer-signup > p { font-size: 17px; line-height: 21px; margin-top: 9px; }
+  .footer-signup form { margin-top: 20px; }
+  .footer-signup form:first-of-type { margin-top: 25px; }
+  .footer-signup label { margin-bottom: 6px; }
+  .footer-signup input { font-size: 16px; }
+  .footer-signup button { width: 29%; padding-inline: 4px; }
+  .footer-anniversary { margin-block: 12px; gap: 20px; }
+  .footer-anniversary > div:first-child { width: 74px; height: 49px; }
+  .footer-anniversary > div:last-child { max-width: 260px; }
+  .footer-anniversary .font-heading { font-size: 20px; line-height: 1; }
+  .footer-anniversary > div:last-child > div:last-child { font-size: 17px; }
+  .footer-award {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    width: 225px;
+    border-left: 12px solid #d50019;
+    text-align: center;
+  }
+  .footer-award > div:first-child { grid-row: span 3; font-size: 16px; line-height: 1; background: white; color: #222; }
+  .footer-award > div:nth-child(2) { font-size: 19px; padding: 0; }
+  .footer-award > div:nth-child(3) { font-size: 15px; }
+  .footer-links > div { display: contents; }
+  .footer-group { border-bottom: 1px solid #d2d2d2; }
+  .footer-group + .footer-group { order: 1; }
+  .footer-group > div { padding: 0 0 14px 8px; }
+  .footer-group a { display: flex; align-items: center; min-height: 32px; font-size: 16px; }
+  .footer-badges { justify-content: center; flex-direction: column; gap: 30px; }
+  .footer-payments { max-width: 320px; justify-content: center; gap: 8px 15px; }
+  .footer-payments > span:nth-child(-n+7) { width: 47px; height: 32px; }
+  .footer-payments > span[aria-hidden] { width: 100%; height: 8px; background: transparent; }
+  .footer-badges > .font-heading { font-size: 28px; line-height: 28px; }
+  .footer-legal > div, .footer-legal > div > div:first-child {
+    flex-direction: column;
+    gap: 11px;
+    line-height: 18px;
+    text-align: center;
+  }
+  .footer-legal > div > div:last-child { font-size: 14px; }
 }
