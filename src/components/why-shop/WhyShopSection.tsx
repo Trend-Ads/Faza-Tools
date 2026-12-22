@@ -3,35 +3,35 @@ const WHY_SHOP_PILLARS = [
     id: "trusted",
     title: "TRUSTED SINCE 1948",
     description:
-      "We pride ourselves on being a family-owned business that has been a trusted source for high-quality tools and equipment for over 75 years.",
+      "Family-owned and operated for over 75 years, delivering reliable tool sales, maintenance, and workshop support across every trade.",
     icon: "handshake",
   },
   {
     id: "authorized",
-    title: "AUTHORIZED RETAILER",
+    title: "AUTHORIZED SALES & SERVICE",
     description:
-      "As a premier retailer of over 1,300 brands, we provide a vast selection of genuine, top-quality products from industry-leading brands.",
+      "Premier dealer & OEM-certified service center for over 1,300 brands — genuine tools, factory warranty claims, and authentic spare parts.",
     icon: "shield",
   },
   {
     id: "market-leader",
-    title: "MARKET LEADER",
+    title: "CERTIFIED REPAIR & CALIBRATION",
     description:
-      "As a market leader offering over 80,000 authentic items, we offer a wide range of top-quality tools and equipment from trusted brands.",
+      "In-house repair technicians, NABL-traceable calibration, blade sharpening, and annual maintenance (AMC) keeping your fleet jobsite-ready.",
     icon: "trend",
   },
   {
     id: "shipping",
-    title: "FAST & FREE SHIPPING",
+    title: "FAST SHIPPING & PICKUP",
     description:
-      "We offer FREE shipping on orders over ₹16,999 and same-day shipping on in-stock items ordered before 12:00 PM IST.",
+      "FREE shipping on tool orders over ₹16,999 plus doorstep repair pickup, same-day dispatch, and flexible equipment rentals.",
     icon: "truck",
   },
   {
     id: "guidance",
-    title: "EXPERT GUIDANCE",
+    title: "EXPERT SALES & TECH SUPPORT",
     description:
-      "Count on our team of experts and trade professionals for tailored assistance and top-notch tool guidance.",
+      "Count on our product specialists and master technicians for tool selection, troubleshooting, and custom commercial fleet solutions.",
     icon: "headset",
   },
 ] as const;
@@ -105,7 +105,7 @@ export function WhyShopSection() {
     >
       <div className="mx-auto max-w-[1536px] px-4 lg:px-[3%]">
         <h2 className="font-heading mb-5 text-center text-[25px] leading-[33px] font-bold uppercase tracking-[0.02em] text-white">
-          WHY SHOP FAZA TOOLS?
+          WHY CHOOSE FAZA TOOLS FOR SALES &amp; SERVICES?
         </h2>
 
         <div className="mobile-rail benefits-grid grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5">

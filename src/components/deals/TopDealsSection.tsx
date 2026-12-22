@@ -21,7 +21,8 @@ function renderSubtext(text: string, boldWord?: string) {
 export function TopDealsSection() {
   return (
     <section
-      aria-label="Today's Top Deals"
+      id="offers"
+      aria-label="Brand promotions"
       className="w-full bg-white pb-8 pt-2"
     >
       <div className="mx-auto max-w-[1536px] px-4 lg:px-[3%]">
@@ -43,14 +44,14 @@ export function TopDealsSection() {
               <circle cx="6.2" cy="6.2" r="1.1" fill="currentColor" />
             </svg>
             <h2 className="font-heading text-[16px] sm:text-[20px] lg:text-[25px] leading-[33px] font-bold uppercase tracking-[0.015em] text-[#1a1a1a]">
-              TODAY&apos;S TOP DEALS
+              BRAND PROMOTIONS
             </h2>
           </div>
 
           <div className="h-px flex-1 bg-[#e0e0e0]" />
 
           <Link
-            href="/deals"
+            href="#deals"
             className="font-heading inline-flex shrink-0 items-center max-sm:gap-1 max-sm:px-2 max-sm:text-[10px] gap-3 rounded-full bg-[#d50019] px-4 py-1.5 text-[12px] font-extrabold uppercase tracking-[0.03em] text-white transition-colors hover:bg-[#b50015]"
           >
             <span>SHOP ALL DEALS</span>
@@ -151,18 +152,18 @@ export function TopDealsSection() {
                 <path d="M3 18H21V20H3V18ZM4 16L2.5 7.5L8 11.5L12 5L16 11.5L21.5 7.5L20 16H4Z" />
               </svg>
               <span className="font-heading text-[clamp(13px,1.2vw,18px)] font-bold uppercase leading-none tracking-[0.02em] text-white">
-                MARKET LEADER
+                AUTHORIZED SALES
                 <br />
-                WITH NEW PRODUCTS
+                &amp; SERVICE CENTER
               </span>
             </div>
 
             {/* Center Red Slanted Banner */}
             <div className="relative flex items-center justify-center bg-[#d50019] px-6 py-3.5 text-center lg:-skew-x-[16deg]">
               <div className="font-heading text-[14.5px] xl:text-[15.5px] font-extrabold uppercase leading-[1.2] tracking-[0.02em] text-white lg:skew-x-[16deg]">
-                FAZA TOOLS IS THE PREMIER ONLINE RETAILER
+                FAZA TOOLS: YOUR TRUSTED PARTNER FOR
                 <br />
-                OF HAND &amp; POWER TOOLS
+                TOOL SALES, REPAIRS &amp; RENTALS
               </div>
             </div>
 
@@ -177,9 +178,9 @@ export function TopDealsSection() {
                 <path d="M12 2.5C8.4 2.5 5.5 5.4 5.5 9C5.5 11.4 6.8 13.5 8.8 14.6V17C8.8 17.6 9.2 18 9.8 18H14.2C14.8 18 15.2 17.6 15.2 17V14.6C17.2 13.5 18.5 11.4 18.5 9C18.5 5.4 15.6 2.5 12 2.5ZM9.8 19.5H14.2V21H9.8V19.5Z" />
               </svg>
               <span className="font-heading text-[clamp(13px,1.2vw,18px)] font-bold uppercase leading-none tracking-[0.02em] text-white">
-                KNOWLEDGEABLE
+                CERTIFIED REPAIR
                 <br />
-                SALES STAFF
+                &amp; CALIBRATION LAB
               </span>
             </div>
 

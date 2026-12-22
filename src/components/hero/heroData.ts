@@ -1,16 +1,3 @@
-export interface ShippingCutoff {
-  date: string;
-  method: string;
-  highlighted?: boolean;
-}
-
-export interface QuickActionPill {
-  id: string;
-  label: string;
-  href: string;
-  icon: "gift-guide" | "gift-cards" | "member-savings" | "price-drops" | "bulk-buy";
-}
-
 export interface TrendingCategoryItem {
   id: string;
   label: string;
@@ -30,26 +17,6 @@ export interface TrendingProductItem {
   href: string;
   artworkId: string;
 }
-
-export const SHIPPING_CUTOFFS: ShippingCutoff[] = [
-  { date: "DEC 16TH", method: "GROUND" },
-  { date: "DEC 18TH", method: "3-DAY" },
-  { date: "DEC 21ST", method: "2-DAY" },
-  { date: "DEC 22ND", method: "OVERNIGHT", highlighted: true },
-];
-
-export const QUICK_ACTION_PILLS: QuickActionPill[] = [
-  { id: "gift-guide", label: "GIFT GUIDE", href: "/gift-guide", icon: "gift-guide" },
-  { id: "gift-cards", label: "GIFT CARDS", href: "/gift-cards", icon: "gift-cards" },
-  {
-    id: "member-savings",
-    label: "MEMBER SAVINGS",
-    href: "/member-savings",
-    icon: "member-savings",
-  },
-  { id: "price-drops", label: "PRICE DROPS", href: "/deals", icon: "price-drops" },
-  { id: "bulk-buy", label: "BULK BUY", href: "/bulk-buy", icon: "bulk-buy" },
-];
 
 export const TRENDING_CATEGORIES: TrendingCategoryItem[] = [
   {

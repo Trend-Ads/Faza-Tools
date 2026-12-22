@@ -11,7 +11,7 @@ export function TopNavbar() {
             className="font-heading hidden sm:inline-flex items-center gap-1.5 text-[11px] sm:text-[12px] leading-none font-bold uppercase tracking-[0.03em] text-white hover:underline"
           >
             <FastShippingIcon className="h-3.5 w-3.5 shrink-0" />
-            <span>FAST SHIPPING</span>
+            <span>FAST SHIPPING &amp; PICKUP</span>
           </Link>
           <Link
             href="/free-shipping"
@@ -23,7 +23,7 @@ export function TopNavbar() {
         </div>
 
         <div className="font-heading text-[10px] sm:text-[12px] leading-none font-bold uppercase tracking-[0.03em] text-white">
-          FAMILY OWNED <span className="hidden sm:inline">&amp; OPERATED </span>SINCE 1948
+          SALES &bull; SERVICE &bull; RENTALS <span className="hidden sm:inline">SINCE 1948</span>
         </div>
       </div>
     </div>

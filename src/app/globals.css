@@ -22,8 +22,7 @@ body {
 @media (width < 64rem) {
   main > section > .mx-auto { padding-inline: 10px; }
   main > section:has(.mobile-rail, .featured-grid, .promotions-grid) { padding-block: 10px; }
-  main > section:has(.promo-strip) { padding-top: 6px; }
-  .mobile-rail, .quick-links {
+  .mobile-rail {
     overflow-x: auto;
     overscroll-behavior-inline: contain;
     scroll-snap-type: x proximity;
@@ -31,7 +30,7 @@ body {
     min-width: 0;
     flex-wrap: nowrap;
   }
-  .mobile-rail > *, .quick-links > * { scroll-snap-align: start; flex-shrink: 0; }
+  .mobile-rail > * { scroll-snap-align: start; flex-shrink: 0; }
   .mobile-rail:is(.grid, ul) {
     display: grid;
     grid-template-columns: none;
@@ -41,33 +40,6 @@ body {
     gap: 10px;
     justify-content: start;
   }
-  .promo-strip { grid-template-columns: minmax(0,1fr); gap: 10px; }
-  .promo-strip > div:first-child, .promo-strip > div:first-child > div:first-child > div,
-  .promo-strip > div:first-child > div:first-child > div > div { display: contents; }
-  .promo-strip > div:first-child > div:first-child {
-    display: grid;
-    grid-template-columns: 80px 1fr;
-    gap: 6px 10px;
-    padding: 10px;
-  }
-  .promo-strip img { width: 80px; }
-  .promo-strip p.font-heading { margin: 0; font-size: 12px; line-height: 1.12; align-self: center; }
-  .promo-strip p + div { grid-column: 1/-1; gap: 10px; }
-  .promo-strip p + div > div { min-height: 49px; }
-  .quick-links { order: -1; display: flex; gap: 5px; }
-  .quick-links a { font-size: 15px; padding: 7px 13px; }
-  .promo-strip > a { min-height: 125px; padding: 10px; background-position: left center; }
-  .promo-strip > a > div { max-width: 72%; }
-  .promo-strip > a p { font-size: 15px; line-height: 17px; }
-  .promo-strip > a::before { display: none; }
-  .campaigns > div:first-child > div { width: 66%; background: none; gap: 5px; }
-  .campaigns h1 { font-size: clamp(19px,6.2vw,28px); }
-  .campaigns p { font-size: 15px; }
-  .campaigns > div:first-child img { width: 125px; }
-  .campaigns > div:first-child { background-position: left center; min-height: 200px; }
-  .campaigns + aside > a { margin-bottom: 0; }
-  .campaigns + aside > a > div { flex: 1; }
-  .campaigns + aside > a > div > div { margin-inline: auto; text-align: center; }
   .trend-categories { --card-width: min(300px,88%); --rows: 4; padding: 0; }
   .trend-products ul { --card-width: min(270px,92%); --rows: 3; }
   .trend-categories li, .trend-products li { border: 1px solid #eee; border-radius: 10px; padding-inline: 10px; }
@@ -76,7 +48,6 @@ body {
   .trend-products li { min-height: 64px; }
   .trend-products img { width: 52px; height: 52px; }
   .trend-products li a { font-size: 12px; }
-  .workwear-banner { min-height: 125px; padding: 10px; text-align: center; }
   .catalog-heading { gap: 7px; margin-bottom: 10px; flex-wrap: nowrap; }
   .catalog-heading h2, .trend-products h2, aside:has(.trend-categories) h2,
   section:has(.products-grid) h2 { font-size: clamp(21px,6vw,25px); line-height: 32px; }
@@ -96,10 +67,16 @@ body {
   .reviews-grid { --card-width: min(250px,100%); }
   .reviews-grid article { min-width: 0; }
   .reviews-grid article > div { flex-wrap: wrap; }
-  .categories-grid > a:nth-child(-n+8),
+  .categories-grid > a:nth-child(8n+1),
+  .categories-grid > a:nth-child(8n+2),
+  .categories-grid > a:nth-child(8n+3),
+  .categories-grid > a:nth-child(8n+4),
   .brands-grid > a:nth-child(-n+6),
   .events-grid > a:nth-child(-n+5) { grid-row: 1; }
-  .categories-grid > a:nth-child(n+9),
+  .categories-grid > a:nth-child(8n+5),
+  .categories-grid > a:nth-child(8n+6),
+  .categories-grid > a:nth-child(8n+7),
+  .categories-grid > a:nth-child(8n),
   .brands-grid > a:nth-child(n+7),
   .events-grid > a:nth-child(n+6) { grid-row: 2; }
   .brands-grid > a:nth-child(n+13) { grid-row: 3; }
@@ -127,9 +104,7 @@ body {
   main section:has(.benefits-grid) h2 { text-align: left; }
 }
 @media (width < 40rem) {
-  .promo-strip > a { background-image: url('/images/home/holiday-mobile.avif'); }
-  .campaigns > div:first-child { background-image: url('/images/home/savings-mobile.avif'); }
-  .campaigns > div:last-child > div, .promotions-grid > div:not(:last-child) {
+  .promotions-grid > div:not(:last-child) {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -140,10 +115,6 @@ body {
     text-align: center;
     padding: 10px 6px;
   }
-  .campaigns > div:last-child > div:first-child { background-image: url('/images/home/makita-mobile.avif'); }
-  .campaigns > div:last-child > div:last-child { background-image: url('/images/home/bosch-mobile.avif'); }
-  .campaigns > div:last-child > div > :first-child { position: absolute; top: 10px; width: min(100px,75%); }
-  .campaigns > div:last-child p { max-width: 100%; margin-block: 8px; font-size: 14px; }
   .promotions-grid > div:not(:last-child) > div { max-width: 100%; align-items: center; }
   .promotions-grid > div:not(:last-child) > img { height: 44% !important; object-position: right; }
   .promotions-grid > div:not(:last-child) h3 { font-size: 18px; }
@@ -151,18 +122,8 @@ body {
   .promotions-grid > div:last-child { justify-content: center; min-height: 175px; text-align: center; }
   .promotions-grid > div:last-child > div { max-width: 100%; align-items: center; }
   .promotions-grid > div:last-child > img { filter: brightness(.4); }
-  .workwear-banner > span { display: none; }
-  .workwear-banner > div:nth-child(2) { display: flex; }
-  .workwear-banner > div:nth-child(2) img:not(:nth-child(2)) { display: none; }
-  .workwear-banner > div:nth-child(2) img { width: 96px; height: 96px; }
 }
-@media (40rem <= width < 64rem) {
-  .promo-strip { grid-template-columns: minmax(0,1fr) 160px; }
-  .quick-links { grid-area: 1 / 2 / 3; flex-direction: column; justify-content: space-between; }
-  .quick-links a { min-height: 40px; }
-  .promo-strip > a { min-height: 110px; }
-  .campaigns > div:first-child > div { width: 44%; }
-}
+
 
 @media (width < 64rem) {
   footer { background-color: #ececec; }
@@ -205,4 +166,113 @@ body {
     text-align: center;
   }
   .footer-legal > div > div:last-child { font-size: 14px; }
+}
+
+/* Storefront */
+html { scroll-padding-top: 155px; }
+button:enabled { cursor: pointer; }
+:focus-visible { outline: 3px solid #0270c5; outline-offset: 3px; }
+header { box-shadow: 0 2px 12px #1111; }
+header form[role="search"] { border-color: #bebebe; }
+header form[role="search"] button { background: #d50019; color: white; width: 52px; }
+header form[role="search"] button:hover { background: #aa0010; }
+header nav[aria-label="Primary categories"] { border-top: 1px solid #eee; padding-block: 7px; }
+.member-banner {
+  background: #191919 url("/images/home/faza-workshop.webp") center / cover no-repeat;
+  border-radius: 10px;
+  color: white;
+  display: flex;
+  align-items: center;
+  min-height: clamp(330px, 30vw, 475px);
+  padding: 3.5% 5%;
+}
+.member-offer h1 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(54px, 6.1vw, 94px);
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+  line-height: .92;
+  margin-block: 14px;
+}
+.member-offer p { font-size: clamp(16px, 1.35vw, 21px); margin-bottom: 20px; }
+.member-offer a, .brand-promos a { border-radius: 5px; background: #df0019; }
+.member-offer a { width: 155px; font-size: 18px; padding: 14px 20px; }
+.member-offer a:hover, .brand-promos a:hover { background: #ba0014; }
+.storefront-grid {
+  display: grid;
+  grid-template-columns: minmax(210px,21%) minmax(0,1fr);
+  gap: 20px;
+  margin-top: 20px;
+}
+.trend-stack { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.trend-stack aside { border: 1px solid #e5e5e5; border-radius: 8px; overflow: hidden; }
+.trend-stack aside:last-child { flex: 1; }
+.trend-stack aside:last-child > a { display: none; }
+.trend-stack aside:first-child > div, .trend-stack .trend-products > div {
+  background: #d50019;
+  padding: 12px 14px;
+  margin: 0;
+  color: white;
+}
+.trend-stack h2 { color: white; font-size: 18px; }
+.trend-stack svg { color: inherit; }
+.trend-stack li { margin-inline: 10px; padding-block: 2px; border-bottom: 1px solid #eee; }
+.trend-stack li:last-child { border: 0; }
+.trend-stack .trend-products li { flex: 1; }
+.trend-stack .trend-products li a { font-size: 14px; font-weight: 600; }
+.trend-stack .trend-products li button { width: 24px; height: 24px; background: #d50019; align-self: center; }
+.offer-list { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+.brand-promos > div { min-height: clamp(188px,16vw,250px); display: flex; flex-direction: column; justify-content: center; }
+.brand-promos h2 { max-width: 65%; }
+.catalog-heading h2 { font-weight: 800; letter-spacing: 0; }
+#categories { padding: 0; }
+#categories .categories-grid a { background: #f4f4f4; }
+#categories .categories-grid img { padding-bottom: 30px; }
+#categories .categories-grid a > div:last-child { background: #ececec; padding: 7px; }
+#categories .categories-grid a span { color: #161616; font-size: 16px; }
+#services article { border-radius: 8px; }
+#services article:target { border-color: #d50019; box-shadow: 0 0 0 2px #d500191c; }
+#services h3 { font-size: 20px; }
+#services article p { font-size: 14px; }
+#services article button { font-size: 14px; border-radius: 5px; }
+@media (width < 64rem) {
+  html { scroll-padding-top: 110px; }
+  .member-banner { margin-top: 10px; min-height: 32vw; padding: 4%; }
+  .member-offer h1 { font-size: 6vw; margin-block: 9px; }
+  .member-offer a { width: 118px; font-size: 15px; padding: 10px; }
+  .member-offer p { max-width: 40vw; margin-bottom: 12px; line-height: 1.2; }
+  .storefront-grid { display: flex; flex-direction: column-reverse; margin-top: 12px; gap: 10px; }
+  .storefront-grid > div { width: 100%; }
+  .trend-stack aside:last-child { display: none; }
+  .trend-stack aside:first-child { border: 0; }
+  .trend-stack aside:first-child > div { background: white; color: #171717; padding: 8px 0; }
+  .trend-stack h2 { color: inherit; }
+  .trend-stack li { margin: 0; }
+  .trend-stack li:last-child { border: 1px solid #eee; }
+  .offer-list { grid-template-columns: none; grid-auto-columns: clamp(164px,29vw,220px); grid-auto-flow: column; gap: 10px; }
+  .services-grid { --card-width: min(90%,375px); }
+  #services .catalog-heading button { display: none; }
+  #services article > div:last-child { flex-wrap: wrap; }
+  #services article > div:first-child > div:first-child { flex-wrap: wrap; gap: 4px; }
+  .brand-promos > div { padding: 14px; min-height: 160px; }
+  .brand-promos h2 { max-width: 64%; }
+  .brand-promos p { margin-block: 6px; }
+}
+@media (width < 40rem) {
+  .member-banner { min-height: 208px; background-position: 55% center; background-image: linear-gradient(90deg,#111b,#1115 46%,transparent 68%),url("/images/home/faza-workshop.webp"); }
+  .member-offer h1 { font-size: clamp(29px,8vw,48px); }
+  .member-offer > span { font-size: 10px; letter-spacing: .06em; gap: 5px; }
+  .member-offer > span span { width: 12px; }
+  .member-offer p { font-size: 13px; }
+  .brand-promos { gap: 8px; }
+  .brand-promos > div { min-height: 130px; padding: 12px 16px; background-position: center 55%; }
+  .brand-promos > div > :first-child { max-width: 94px; font-size: 18px; margin-bottom: 5px; }
+  .brand-promos h2 { font-size: 19px; }
+  .brand-promos a { position: absolute; right: 10px; bottom: 10px; width: 32px; padding: 8px; }
+  .brand-promos a > span:first-child { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .brand-promos > div { position: relative; }
+  .brand-promos > div p { max-width: 60%; font-size: 14px; }
+  #categories .categories-grid a { height: 124px; }
+  #categories .categories-grid a span { font-size: 14px; }
 }

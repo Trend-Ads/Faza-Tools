@@ -1,11 +1,16 @@
+"use client";
+
+import { useStorefront } from "../Storefront";
 import Link from "next/link";
 import { BrandsGlobeIcon } from "../navbar/NavIcons";
 import { BRAND_TILES } from "./brandsData";
 import { BrandTileArtwork } from "./BrandTileArtwork";
 
 export function ShopByBrandSection() {
+  const { setSearch } = useStorefront();
   return (
     <section
+      id="brands"
       aria-label="Shop by Brand"
       className="w-full bg-white pb-12 pt-2"
     >
@@ -22,7 +27,7 @@ export function ShopByBrandSection() {
           <div className="h-px flex-1 bg-[#e0e0e0]" />
 
           <Link
-            href="/brands"
+            href="#products"
             className="font-heading inline-flex shrink-0 items-center max-sm:gap-1 max-sm:px-2 max-sm:text-[10px] gap-3 rounded-full bg-[#d50019] px-4 py-1.5 text-[12px] font-extrabold uppercase tracking-[0.03em] text-white transition-colors hover:bg-[#b50015]"
           >
             <span>SHOP ALL BRANDS</span>
@@ -45,7 +50,8 @@ export function ShopByBrandSection() {
           {BRAND_TILES.map((brand) => (
             <Link
               key={brand.id}
-              href={brand.href}
+              href="#products"
+              onClick={() => setSearch(brand.name)}
               aria-label={`Shop ${brand.name}`}
               className={`group flex h-[clamp(65px,5.6vw,85px)] items-center justify-center rounded-[8px] px-4 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${brand.bgClass}`}
             >

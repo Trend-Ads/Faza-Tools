@@ -18,10 +18,11 @@ export const RESOURCES_LINKS: FooterLinkItem[] = [
 ];
 
 export const AFFILIATED_LINKS: FooterLinkItem[] = [
-  { label: "Faza Rents", href: "/rents" },
-  { label: "Faza Equipment", href: "/equipment" },
-  { label: "Faza Industrial", href: "/industrial" },
-  { label: "Faza Tools Blog", href: "/blog" },
+  { label: "Tool Repair & Overhaul", href: "/#services" },
+  { label: "Calibration & Testing", href: "/#services" },
+  { label: "Blade & Bit Sharpening", href: "/#services" },
+  { label: "Equipment Rentals", href: "/#services" },
+  { label: "Annual Maintenance (AMC)", href: "/#services" },
 ];
 
 export const POLICIES_LINKS: FooterLinkItem[] = [

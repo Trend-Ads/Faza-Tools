@@ -7,6 +7,7 @@ import { FEATURED_CATEGORIES } from "./featuredCategoriesData";
 export function FeaturedCategoriesSection() {
   return (
     <section
+      id="departments"
       aria-label="Featured Categories"
       className="w-full bg-white py-10"
     >

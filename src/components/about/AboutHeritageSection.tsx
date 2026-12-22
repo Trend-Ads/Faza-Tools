@@ -4,6 +4,7 @@ import { FazaToolsShowcase, HeritageTimelineLogos } from "./AboutArtwork";
 export function AboutHeritageSection() {
   return (
     <section
+      id="about"
       aria-label="About Faza Tools"
       className="heritage w-full bg-[#efefef] py-3 lg:py-8 text-[#1a1a1a]"
     >
@@ -15,22 +16,21 @@ export function AboutHeritageSection() {
           {/* Right About Copy + Heritage Timeline */}
           <div className="flex min-w-0 flex-col">
             <h2 className="hidden lg:block font-heading text-[21px] sm:text-[23px] font-extrabold uppercase tracking-[0.015em] text-[#1a1a1a]">
-              FAZA TOOLS <span className="mx-1.5 text-[#555]">&bull;</span> THE TOOL CRIB{" "}
+              FAZA TOOLS <span className="mx-1.5 text-[#555]">&bull;</span> SALES, SERVICE &amp; TOOL CRIB{" "}
               <span className="mx-1.5 text-[#555]">&bull;</span> SINCE 1948
             </h2>
 
             <p className="hidden lg:block mt-3 text-[17px] leading-[1.55] text-[#2a2a2a]">
-              Faza Tools is a family-owned and operated business that prides itself on
-              providing an unmatched and personalized customer service experience. Being a
-              family operation allows us to give you the attention you deserve, whether that
-              involves timely order returns or finding more information for an upcoming
-              purchase.
+              Faza Tools is a family-owned sales and service partner built for pros. Alongside
+              supplying genuine tools and heavy equipment, our certified workshop handles OEM
+              repairs, NABL-traceable calibration, blade sharpening, rentals, and fleet AMC
+              under one roof.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-2 text-center lg:mt-3 lg:justify-between lg:gap-4 lg:text-left">
               <p className="text-[17px] font-medium text-[#2a2a2a]">
-                Proudly serving the contractor, craftsman, and do-it-yourselfer for over 75
-                years.
+                Proudly equipping and servicing contractors, factories, and craftsmen for over
+                75 years.
               </p>
 
               <Link

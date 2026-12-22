@@ -14,14 +14,14 @@ const CUSTOMER_REVIEWS: CustomerReview[] = [
   {
     id: "rev-1",
     quote:
-      "\"Excellent service and prices as usual. Very fast shipping. Will continue to buy from here as always!\"",
+      "\"Bought our M18 drill kits and also got two older saws overhauled at their workshop. Honest pricing and 48-hour turnaround!\"",
     author: "- JASON S.",
     rating: 5,
   },
   {
     id: "rev-2",
     quote:
-      "\"Price was fantastic, ordering easy, and product came quicker than expected. What is not to like!!!!\"",
+      "\"Price was fantastic, ordering easy, and our torque wrench calibration certificate arrived right on schedule. Best sales & service team!\"",
     author: "- MARK K.",
     rating: 5,
   },
@@ -104,7 +104,7 @@ export function CustomerReviewsSection() {
           {/* Left Google Rating Summary */}
           <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
             <h2 className="font-heading text-[20px] lg:text-[25px] leading-[33px] font-bold uppercase tracking-[0.015em] text-white">
-              SHOP WITH CONFIDENCE AT FAZA TOOLS
+              SHOP &amp; SERVICE WITH CONFIDENCE AT FAZA TOOLS
             </h2>
 
             <div className="mt-2 flex items-center gap-3">

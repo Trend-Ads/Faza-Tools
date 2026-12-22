@@ -1,5 +1,6 @@
 "use client";
 
+import { useStorefront } from "../Storefront";
 import Link from "next/link";
 import { useState } from "react";
 import { ViewAllCircleArrow } from "../navbar/NavIcons";
@@ -11,7 +12,7 @@ export function TrendingSidebarRight() {
     <aside aria-label="Tool Crib" className="flex min-w-0 flex-col">
       {/* Top Tool Crib Pill Card */}
       <Link
-        href="/tool-crib"
+        href="#services"
         className="mb-3 flex items-center justify-between rounded-[8px] border border-[#dcdcdc] bg-white px-3 py-2 shadow-2xs transition-colors hover:border-[#b5b5b5]"
       >
         <div className="flex items-center gap-2">
@@ -21,10 +22,10 @@ export function TrendingSidebarRight() {
           </svg>
           <div className="flex flex-col leading-none">
             <span className="font-heading text-[16px] font-black italic tracking-wider text-[#222]">
-              TOOL CRIB
+              Service centre
             </span>
             <span className="text-[7px] font-bold uppercase tracking-[0.18em] text-[#555]">
-              BY FAZA TOOLS
+              REPAIRS &amp; RENTALS
             </span>
           </div>
         </div>
@@ -38,9 +39,12 @@ export function TrendingSidebarRight() {
 }
 
 export function TrendingProducts() {
+  const { add } = useStorefront();
   const [addedIds, setAddedIds] = useState<Record<string, boolean>>({});
 
   const handleQuickAdd = (id: string) => {
+    const product = TRENDING_PRODUCTS.find(item => item.id === id);
+    if (product) add({ ...product, price: product.dollars, imageSrc: "/images/home/" + id + ".jpg" });
     setAddedIds((prev) => ({ ...prev, [id]: true }));
     setTimeout(() => {
       setAddedIds((prev) => ({ ...prev, [id]: false }));

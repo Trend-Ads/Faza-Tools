@@ -6,6 +6,7 @@ import { SHOP_BY_EVENT_ITEMS } from "./eventsData";
 export function ShopByEventSection() {
   return (
     <section
+      id="events"
       aria-label="Shop by Event"
       className="w-full bg-white py-5"
     >

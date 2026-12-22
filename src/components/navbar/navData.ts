@@ -57,8 +57,8 @@ export interface MainNavItem {
 }
 
 export const UTILITY_LINKS: UtilityLinkItem[] = [
-  { id: "our-company", label: "OUR COMPANY", href: "/our-company", icon: "company" },
-  { id: "tool-crib", label: "TOOL CRIB", href: "/tool-crib", icon: "tool-crib" },
+  { id: "our-company", label: "OUR COMPANY", href: "#about", icon: "company" },
+  { id: "tool-crib", label: "TOOL CRIB", href: "#services", icon: "tool-crib" },
   { id: "catalogs", label: "CATALOGS", href: "/catalogs", icon: "catalogs" },
   {
     id: "store-locations",
@@ -73,28 +73,28 @@ export const UTILITY_LINKS: UtilityLinkItem[] = [
     icon: "service",
   },
   { id: "track-order", label: "TRACK ORDER", href: "/track-order", icon: "track" },
-  { id: "request-quote", label: "REQUEST QUOTE", href: "/request-quote", icon: "quote" },
+  { id: "request-quote", label: "REQUEST QUOTE", href: "#amc-fleet-care", icon: "quote" },
 ];
 
 export const MAIN_NAV_ITEMS: MainNavItem[] = [
   {
     id: "shop-all",
     label: "SHOP ALL",
-    href: "/categories",
+    href: "#categories",
     kind: "shop-all",
     megaMenuKey: "shop-all",
   },
   {
     id: "brands",
     label: "BRANDS",
-    href: "/brands",
+    href: "#brands",
     kind: "brands",
     megaMenuKey: "brands",
   },
   {
     id: "member-savings",
     label: "MEMBER SAVINGS",
-    href: "/member-savings",
+    href: "#deals",
     kind: "pill",
     pillStyle: "navy",
     pillIcon: "member",
@@ -102,7 +102,7 @@ export const MAIN_NAV_ITEMS: MainNavItem[] = [
   {
     id: "deals",
     label: "DEALS",
-    href: "/deals",
+    href: "#deals",
     kind: "pill",
     pillStyle: "red",
     pillIcon: "deals",
@@ -110,15 +110,22 @@ export const MAIN_NAV_ITEMS: MainNavItem[] = [
   {
     id: "whats-new",
     label: "WHAT'S NEW",
-    href: "/whats-new",
+    href: "#events",
     kind: "pill",
     pillStyle: "blue",
     pillIcon: "whats-new",
   },
   {
+    id: "services",
+    label: "SERVICES",
+    href: "/#services",
+    kind: "dropdown",
+    megaMenuKey: "services",
+  },
+  {
     id: "all-tools",
     label: "ALL TOOLS",
-    href: "/tools",
+    href: "#products",
     kind: "dropdown",
     megaMenuKey: "all-tools",
   },
@@ -249,13 +256,13 @@ export const SHOP_ALL_CARDS: ShopAllCard[] = [
   },
   {
     title: "SHOP DEALS",
-    href: "/deals",
+    href: "#deals",
     imageSrc: "",
     variant: "text-only",
   },
   {
     title: "SHOP BRANDS",
-    href: "/brands",
+    href: "#brands",
     imageSrc: "",
     variant: "text-only",
   },
@@ -1139,6 +1146,94 @@ export const CATEGORY_MEGA_MENUS: Record<string, CategoryMegaData> = {
       { label: "Threaded Rod", href: "/hardware/threaded-rod" },
       { label: "Washers & Shims", href: "/hardware/washers" },
       { label: "Weatherstripping", href: "/hardware/weatherstripping" },
+    ],
+  },
+
+  services: {
+    viewAllHref: "/#services",
+    groups: [
+      {
+        title: "TOOL REPAIR & OVERHAUL",
+        href: "/#services",
+        imageSrc: "/images/home/nav-tools-power-tools.jpg",
+        links: [
+          { label: "Cordless & Corded Drills", href: "/#services" },
+          { label: "Grinders, Saws & Sanders", href: "/#services" },
+          { label: "Armature & Stator Rewinding", href: "/#services" },
+          { label: "Battery Pack Diagnostics", href: "/#services" },
+          { label: "Pneumatic Nailer Rebuild", href: "/#services" },
+        ],
+      },
+      {
+        title: "CALIBRATION & TESTING",
+        href: "/#services",
+        imageSrc: "/images/home/nav-tools-measuring-marking-tools.jpg",
+        links: [
+          { label: "Torque Wrench Calibration", href: "/#services" },
+          { label: "Laser Level Alignment", href: "/#services" },
+          { label: "Multimeter Calibration", href: "/#services" },
+          { label: "NABL Traceable Certificates", href: "/#services" },
+          { label: "Electrical Safety Testing", href: "/#services" },
+        ],
+      },
+      {
+        title: "SHARPENING & RE-TIPPING",
+        href: "/#services",
+        imageSrc: "/images/home/nav-tools-tool-accessories.jpg",
+        links: [
+          { label: "Carbide Saw Blade Sharpening", href: "/#services" },
+          { label: "Planer & Jointer Knives", href: "/#services" },
+          { label: "Router Bit Honing", href: "/#services" },
+          { label: "Diamond Core Re-Tipping", href: "/#services" },
+          { label: "Blade Balancing", href: "/#services" },
+        ],
+      },
+      {
+        title: "TOOL & EQUIPMENT RENTALS",
+        href: "/#services",
+        imageSrc: "/images/home/nav-equipment-aerial-lifts.jpg",
+        links: [
+          { label: "Rotary Hammers & Breakers", href: "/#services" },
+          { label: "Generators & Air Compressors", href: "/#services" },
+          { label: "Scissor Lifts & Scaffolding", href: "/#services" },
+          { label: "Concrete & Compaction Gear", href: "/#services" },
+          { label: "Monthly Fleet Hire", href: "/#services" },
+        ],
+      },
+      {
+        title: "PREVENTIVE MAINTENANCE (AMC)",
+        href: "/#services",
+        imageSrc: "/images/home/nav-equipment-heavy-equipment.jpg",
+        links: [
+          { label: "Factory & Workshop AMC", href: "/#services" },
+          { label: "On-Site Jobsite Servicing", href: "/#services" },
+          { label: "Fleet Asset Tagging", href: "/#services" },
+          { label: "Priority Loaner Pool", href: "/#services" },
+          { label: "Quarterly Audits", href: "/#services" },
+        ],
+      },
+      {
+        title: "AUTHORIZED WARRANTY & PARTS",
+        href: "/#services",
+        imageSrc: "/images/home/nav-tools-air-tools-compressors.jpg",
+        links: [
+          { label: "OEM Warranty Claims", href: "/#services" },
+          { label: "Genuine Carbon Brushes & Gears", href: "/#services" },
+          { label: "PPE & Harness Inspection", href: "/#services" },
+          { label: "Hoist & Rigging Load Tests", href: "/#services" },
+          { label: "Doorstep Pickup & Drop", href: "/#services" },
+        ],
+      },
+    ],
+    sidebarLinks: [
+      { label: "Book Doorstep Pickup", href: "/#services" },
+      { label: "Track Repair Ticket", href: "/track-order" },
+      { label: "Milwaukee Authorized Service", href: "/#services" },
+      { label: "DEWALT Authorized Service", href: "/#services" },
+      { label: "Makita Authorized Service", href: "/#services" },
+      { label: "Bosch Authorized Service", href: "/#services" },
+      { label: "Request Fleet AMC Quote", href: "#amc-fleet-care" },
+      { label: "Workshop Locations", href: "/store-locations" },
     ],
   },
 };

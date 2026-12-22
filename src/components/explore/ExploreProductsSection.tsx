@@ -1,5 +1,6 @@
 "use client";
 
+import { useStorefront } from "../Storefront";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -11,12 +12,13 @@ import {
 import { ExploreBrandPill } from "./ExploreProductArtwork";
 
 export function ExploreProductsSection() {
+  const { add, search, setSearch } = useStorefront();
   const [activeTab, setActiveTab] = useState<ExploreTabId>("featured");
   const [addedIds, setAddedIds] = useState<Record<string, boolean>>({});
 
-  const visibleProducts = EXPLORE_PRODUCTS.filter((p) =>
-    p.tabIds.includes(activeTab)
-  ).slice(0, 12);
+  const visibleProducts = EXPLORE_PRODUCTS.filter(p => search
+    ? [p.title, p.sku, p.brand].join(" ").toLowerCase().includes(search.toLowerCase())
+    : p.tabIds.includes(activeTab)).slice(0, search ? undefined : 12);
 
   const handleAdd = (id: string) => {
     setAddedIds((prev) => ({ ...prev, [id]: true }));
@@ -27,6 +29,7 @@ export function ExploreProductsSection() {
 
   return (
     <section
+      id="products"
       aria-label="Explore Products"
       className="w-full bg-[#1f1f1f] py-8 text-white"
     >
@@ -54,14 +57,14 @@ export function ExploreProductsSection() {
             className="mobile-rail flex flex-wrap items-center gap-2"
           >
             {EXPLORE_TABS.map((tab) => {
-              const isActive = activeTab === tab.id;
+              const isActive = !search && activeTab === tab.id;
               return (
                 <button
                   key={tab.id}
                   type="button"
                   role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveTab(tab.id)}
+                  aria-selected={!search && isActive}
+                  onClick={() => { setSearch(""); setActiveTab(tab.id); }}
                   className={`font-heading rounded-full px-3.5 py-1.5 text-[14px] xl:text-[16px] leading-[20px] font-bold uppercase tracking-[0.03em] transition-colors ${
                     isActive
                       ? "bg-[#d50019] text-white shadow-xs"
@@ -75,7 +78,12 @@ export function ExploreProductsSection() {
           </div>
         </div>
 
-        {/* 4x3 Product Cards Grid */}
+        {search && (
+          <div role="status" className="mt-4 flex items-center justify-between gap-3">
+            <p className="break-all">{visibleProducts.length} results for &ldquo;{search}&rdquo;</p>
+            <button className="shrink-0 underline" onClick={() => setSearch("")}>Clear search</button>
+          </div>
+        )}
         <div className="mobile-rail products-grid mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
           {visibleProducts.map((product) => {
             const isAdded = Boolean(addedIds[product.id]);
@@ -196,7 +204,7 @@ export function ExploreProductsSection() {
 
                       <button
                         type="button"
-                        onClick={() => handleAdd(product.id)}
+                        onClick={() => { add(product); handleAdd(product.id); }}
                         className={`shrink-0 rounded-full border px-3 py-1 text-[13px] font-normal transition-colors ${
                           isAdded
                             ? "border-[#2e7d32] bg-[#2e7d32] text-white"

@@ -1,5 +1,6 @@
 "use client";
 
+import { useStorefront } from "../Storefront";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -52,7 +53,7 @@ export function MainNavbar() {
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [expandedMobileKey, setExpandedMobileKey] = useState<string | null>(null);
-  const [searchQuery, setSearchQuery] = useState("");
+  const { count, show, setSearch, searchQuery, setSearchQuery } = useStorefront();
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const navContainerRef = useRef<HTMLDivElement | null>(null);
 
@@ -96,6 +97,9 @@ export function MainNavbar() {
 
   const handleSearchSubmit = (event: FormEvent) => {
     event.preventDefault();
+    setSearch(searchQuery.trim());
+    setMobileMenuOpen(false);
+    requestAnimationFrame(() => document.getElementById("products")?.scrollIntoView());
   };
 
   return (
@@ -138,7 +142,7 @@ export function MainNavbar() {
           {/* Faza Tools Logo */}
           <Link
             href="/"
-            className="flex shrink-0 items-center justify-center py-0.5 lg:w-[19%]"
+            className="flex shrink-0 items-center justify-center py-0.5 lg:w-[16%]"
             aria-label="Faza Tools Home"
           >
             <Image
@@ -147,7 +151,7 @@ export function MainNavbar() {
               width={838}
               height={793}
               priority
-              className="h-[58px] w-auto object-contain sm:h-[68px] lg:h-[90px]"
+              className="h-[54px] w-auto object-contain sm:h-[62px] lg:h-[74px]"
             />
           </Link>
 
@@ -156,7 +160,7 @@ export function MainNavbar() {
             {/* Utility Links Row */}
             <nav
               aria-label="Utility links"
-              className="hidden lg:flex items-center justify-end gap-3 xl:gap-5"
+              className="hidden lg:flex items-center justify-end gap-4"
             >
               {UTILITY_LINKS.map((item) => (
                 <Link
@@ -182,7 +186,7 @@ export function MainNavbar() {
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search ..."
+                  placeholder="Search tools, brands or SKU"
                   aria-label="Search products"
                   className="h-full min-w-0 w-full px-2 lg:px-3.5 text-[16px] text-[#222] placeholder:text-[#737373] outline-none"
                 />
@@ -218,22 +222,22 @@ export function MainNavbar() {
                   </div>
                 </div>
 
-                <Link
-                  href="/cart"
+                <button
+                  type="button" onClick={show}
                   className="group relative flex items-center gap-2"
-                  aria-label="My Cart, 0 items"
+                  aria-label={`My Cart, ${count} items`}
                 >
                   <CartIcon className="h-[26px] w-[28px] shrink-0 text-[#555555] transition-colors group-hover:text-[#d50019]" />
-                  <span className="absolute -right-1 -top-1 rounded bg-[#d50019] px-1 font-heading text-xs font-bold text-white lg:hidden">0</span>
+                  <span className="absolute -right-1 -top-1 rounded bg-[#d50019] px-1 font-heading text-xs font-bold text-white lg:hidden">{count}</span>
                   <div className="hidden lg:flex flex-col leading-tight">
                     <span className="font-heading text-[17.6px] leading-[20.8px] font-bold text-[#333333] group-hover:text-[#d50019]">
                       My Cart
                     </span>
                     <span className="text-[12px] leading-[20.8px] text-[#555555] whitespace-nowrap">
-                      0 item(s)
+                      {count} item(s)
                     </span>
                   </div>
-                </Link>
+                </button>
               </div>
             </div>
           </div>
@@ -245,7 +249,7 @@ export function MainNavbar() {
           aria-label="Primary categories"
           className="hidden lg:flex items-center justify-between gap-0.5 py-1 lg:max-xl:[&_a]:px-[1px] lg:max-xl:[&_a]:gap-0.5 xl:[&_a]:px-[min(0.13vw,2px)] [&_a]:text-[clamp(11px,1.06vw,16px)] [&_a]:tracking-normal [&_a]:leading-none [&_a]:font-bold"
         >
-          {MAIN_NAV_ITEMS.map((item, idx) => {
+          {MAIN_NAV_ITEMS.filter(item => !["member-savings", "whats-new"].includes(item.id)).map((item) => {
             const isHovered = item.megaMenuKey && activeMenu === item.megaMenuKey;
             const showDividerAfter = item.id === "whats-new";
 
@@ -342,7 +346,7 @@ export function MainNavbar() {
                     isHovered
                       ? "bg-[#ececec] text-[#1a1a1a]"
                       : "text-[#1a1a1a] hover:bg-[#ececec]"
-                  } ${idx === MAIN_NAV_ITEMS.length - 1 ? "pr-1" : ""}`}
+                  } `}
                 >
                   <span>{item.label}</span>
                   <DropdownTriangleIcon className="h-[4px] w-[7px] xl:h-[5px] xl:w-[8px] text-[#f5a623]" />
